@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clutter Commando — Turn That Clutter Into Quick Cash</title>
+  <meta name="description" content="Got stuff you don’t want to sell yourself? Send a few photos. We’ll come to your door, make a fair cash offer, and take it off your hands the same day.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      color: #1a5c2e;
+    }
+
+    .logo-text span {
+      color: #c9a227;
+    }
+
+    .nav-cta {
+      background: #1a5c2e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-cta:hover {
+      background: #144a24;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 70px;
+      text-align: center;
+      background: linear-gradient(180deg, #f8f9f5 0%, #ffffff 100%);
+    }
+
+    .hero-logo {
+      max-width: 280px;
+      width: 100%;
+      margin: 0 auto 28px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #111;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #444;
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #1a5c2e;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #144a24;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #1a5c2e;
+      padding: 16px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: 2px solid #1a5c2e;
+    }
+
+    /* Trust bar */
+    .trust {
+      background: #1a5c2e;
+      color: white;
+      padding: 18px 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .trust span {
+      margin: 0 16px;
+      opacity: 0.95;
+    }
+
+    /* How it works */
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #555;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .step {
+      background: #f8f9f5;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: #1a5c2e;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin: 0 auto 16px;
+      font-size: 1.15rem;
+    }
+
+    .step h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: #555;
+      font-size: 0.98rem;
+    }
+
+    /* Benefits */
+    .benefits {
+      background: #f4f6f1;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .benefit {
+      background: white;
+      padding: 26px 22px;
+      border-radius: 10px;
+      border: 1px solid #e5e8e0;
+    }
+
+    .benefit h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #1a5c2e;
+    }
+
+    .benefit p {
+      color: #444;
+      font-size: 0.98rem;
+    }
+
+    /* CTA section */
+    .cta-section {
+      background: linear-gradient(135deg, #1a5c2e 0%, #0f3d1c 100%);
+      color: white;
+      padding: 70px 0;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      max-width: 500px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-section .btn-primary {
+      background: #c9a227;
+      color: #111;
+    }
+
+    .cta-section .btn-primary:hover {
+      background: #b8911f;
+    }
+
+    /* Form */
+    .form-section {
+      padding: 70px 0;
+      background: #fff;
+    }
+
+    .form-box {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #f8f9f5;
+      padding: 36px 32px;
+      border-radius: 12px;
+      border: 1px solid #e0e4d8;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .form-box .sub {
+      text-align: center;
+      color: #555;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #1a5c2e;
+      box-shadow: 0 0 0 3px rgba(26, 92, 46, 0.15);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #c9a227;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 0 50px;
+      }
+      .hero-logo {
+        max-width: 200px;
+      }
+      .section {
+        padding: 50px 0;
+      }
+      .form-box {
+        padding: 28px 20px;
+      }
+      .trust span {
+        display: block;
+        margin: 6px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo-text">CLUTTER <span>COMMANDO</span></div>
+      <a href="#contact" class="nav-cta">Get Cash for Your Stuff</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <img src="logo.jpg" alt="Clutter Commando" class="hero-logo">
+      <h1>Turn That Clutter<br>Into Quick Cash</h1>
+      <p>Got things collecting dust that you don’t want to sell yourself? Send a few photos. We’ll come to your door, make a fair cash offer, and take it off your hands.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">See What It’s Worth</a>
+        <a href="#how" class="btn-secondary">How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="container">
+      <span>Cash on the spot</span>
+      <span>•</span>
+      <span>No listings or strangers</span>
+      <span>•</span>
+      <span>We come to you</span>
+    </div>
+  </div>
+
+  <section class="section" id="how">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Simple, fast, and zero hassle on your end.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Send photos & details</h3>
+          <p>Snap a few pictures of what you want to get rid of and tell us a little about it. Takes two minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>We come to your door</h3>
+          <p>If it looks like a fit, we schedule a quick visit. We look everything over and make a cash offer right there.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Get paid & clear space</h3>
+          <p>Accept the offer and we take the items with us. You get cash in hand and a little extra breathing room—without ever listing a single thing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section benefits">
+    <div class="container">
+      <h2 class="section-title">Why people use us</h2>
+      <p class="section-sub">Selling online sounds easy until you’re the one doing it.</p>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <h3>Skip the selling grind</h3>
+          <p>No photos, no price research, no “is this still available?” messages, no no-shows or lowballers.</p>
+        </div>
+        <div class="benefit">
+          <h3>Cash without the wait</h3>
+          <p>Instead of waiting weeks for the right buyer, you get a fair offer and payment the day we visit.</p>
+        </div>
+        <div class="benefit">
+          <h3>We come to you</h3>
+          <p>No loading the car, no trips to meet strangers, no leftover piles. We handle the pickup.</p>
+        </div>
+        <div class="benefit">
+          <h3>Clear a little space</h3>
+          <p>Even if it’s not a full cleanout, moving a few bigger items can free up a surprising amount of room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Got stuff taking up space?</h2>
+      <p>Send a few photos and we’ll tell you if we can make a cash offer. No pressure, no obligation.</p>
+      <a href="#contact" class="btn-primary">Send Photos & Get an Offer</a>
+    </div>
+  </section>
+
+  <section class="form-section" id="contact">
+    <div class="container">
+      <div class="form-box">
+        <h2>Contact us</h2>
+        <p class="sub">Tell us a bit about what you have. We’ll reply quickly—usually the same day.</p>
+        <form action="#" method="POST" enctype="multipart/form-data" onsubmit="event.preventDefault(); alert('This is a demo form. Connect it to a service that supports file uploads (Formspree, Getform, etc.) to receive photos and messages.');">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required placeholder="Best number to reach you">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Optional but helpful">
+
+          <label for="city">City / Area</label>
+          <input type="text" id="city" name="city" required placeholder="Where the items are">
+
+          <label for="details">What do you have?</label>
+          <textarea id="details" name="details" required placeholder="Describe the items (furniture, electronics, tools, collectibles, etc.)"></textarea>
+
+          <label for="photos">Photos (optional but helpful)</label>
+          <input type="file" id="photos" name="photos" accept="image/*" multiple style="padding: 10px 0; margin-bottom: 18px;">
+          <p style="font-size: 0.85rem; color: #666; margin: -10px 0 18px;">You can select multiple photos. Clear pictures help us give a better offer.</p>
+
+          <button type="submit" class="btn-primary" style="width:100%;">Send Inquiry</button>
+          <p class="form-note">We’ll never share your info. No spam.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>CLUTTER COMMANDO</strong></p>
+      <p style="margin-top:8px;">Quick cash for extra stuff. No selling hassle.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
